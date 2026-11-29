@@ -26,10 +26,10 @@ class MaintenanceService:
 
     async def read_maintenance(
             self,
-            car_id: UUID
+            maintenance_id: UUID
     ) -> MaintenanceResponse:
         async with self.unit_of_work:
-            maintenance_model =  await self._read_entity_or_exception(car_id=car_id)
+            maintenance_model =  await self._read_entity_or_exception(maintenance_id)
             maintenance_schema = self.maintenance_mapper.map_model_to_schema(maintenance_model)
         return maintenance_schema
 
@@ -45,11 +45,11 @@ class MaintenanceService:
             maintenance_schema = self.maintenance_mapper.map_model_to_schema(maintenance_model)
         return maintenance_schema
 
-    async def _read_entity_or_exception(self, car_id: UUID):
+    async def _read_entity_or_exception(self, maintenance_id: UUID):
         maintenance_repo = self.maintenance_repo(self.unit_of_work.session)
-        maintenance_model = await maintenance_repo.read_one_or_none(car_id=car_id)
+        maintenance_model = await maintenance_repo.read_one_or_none(id=maintenance_id)
 
         if maintenance_model is None:
-            raise ObjectNotFoundException('Data about maintenance was not found')
+            raise ObjectNotFoundException('Data of maintenance was not found')
 
         return maintenance_model

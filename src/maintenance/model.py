@@ -14,7 +14,6 @@ class MaintenanceModel(Base):
         primary_key=True,
         default=uuid4
     )
-    car_id: Mapped[UUID] = mapped_column(nullable=False)
     last_date_maintenance: Mapped[date] = mapped_column(Date, nullable=False)
     next_date_maintenance: Mapped[date] = mapped_column(Date, nullable=False)
 
@@ -22,11 +21,4 @@ class MaintenanceModel(Base):
         CheckConstraint(
             'next_date_maintenance > last_date_maintenance'
         ),
-        UniqueConstraint(
-            "car_id",
-            "last_date_maintenance",
-            "next_date_maintenance",
-            name="uq_car_data_last_and_next_maintenance",
-        ),
-
     )

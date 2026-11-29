@@ -5,7 +5,6 @@ from pydantic import BaseModel, model_validator, ConfigDict
 
 
 class MaintenanceCreate(BaseModel):
-    car_id: UUID
     last_date_maintenance: date
     next_date_maintenance: date
 
@@ -18,7 +17,7 @@ class MaintenanceCreate(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class MaintenanceResponse(BaseModel):
-    car_id: UUID
+    id: UUID
     last_date_maintenance: date
     next_date_maintenance: date
 

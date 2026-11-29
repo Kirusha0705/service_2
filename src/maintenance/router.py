@@ -10,14 +10,14 @@ from src.maintenance.schema import MaintenanceCreate, MaintenanceResponse
 router = APIRouter(prefix='/maintenance', tags=['Техническое обслуживание'])
 
 
-@router.get('/{car_id}', response_model=MaintenanceResponse)
+@router.get('/{maintenance_id}', response_model=MaintenanceResponse)
 async def read_maintenance(
         maintenance_service: MaintenanceServiceReadDep,
-        car_id: UUID = Path(description='ID машины')
+        maintenance_id: UUID = Path(description='ID дат технического обслуживания')
 ):
-    return await maintenance_service.read_maintenance(car_id)
+    return await maintenance_service.read_maintenance(maintenance_id)
 
-@router.post('/{car_id}', response_model=MaintenanceResponse, status_code=status.HTTP_201_CREATED)
+@router.post('', response_model=MaintenanceResponse, status_code=status.HTTP_201_CREATED)
 async def create_maintenance(
         maintenance_data: MaintenanceCreate,
         maintenance_service: MaintenanceServiceWriteDep,

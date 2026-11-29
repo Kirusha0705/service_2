@@ -14,9 +14,7 @@ class BaseRepository:
 
     async def read_one_or_none(self, **filters):
         stmt = (select(self.model).
-                filter_by(**filters).
-                order_by(self.model.last_date_maintenance.desc()).
-                limit(1))
+                filter_by(**filters))
 
         result = await self.session.execute(stmt)
 
