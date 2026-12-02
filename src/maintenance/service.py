@@ -30,7 +30,7 @@ class MaintenanceService:
     ) -> MaintenanceResponse:
         async with self.unit_of_work:
             maintenance_model =  await self._read_entity_or_exception(maintenance_id)
-            maintenance_schema = self.maintenance_mapper.map_model_to_schema(maintenance_model)
+            maintenance_schema = self.maintenance_mapper.map_to_schema(maintenance_model)
         return maintenance_schema
 
 
@@ -38,11 +38,11 @@ class MaintenanceService:
             self,
             maintenance_data: MaintenanceCreate
     ) -> MaintenanceResponse:
-        maintenance_model = self.maintenance_mapper.map_shema_to_model(maintenance_data)
+        maintenance_model = self.maintenance_mapper.map_to_model(maintenance_data)
         async with self.unit_of_work as uow:
             maintenance_repo = self.maintenance_repo(uow.session)
             await maintenance_repo.create(maintenance_model)
-            maintenance_schema = self.maintenance_mapper.map_model_to_schema(maintenance_model)
+            maintenance_schema = self.maintenance_mapper.map_to_schema(maintenance_model)
         return maintenance_schema
 
     async def _read_entity_or_exception(self, maintenance_id: UUID):

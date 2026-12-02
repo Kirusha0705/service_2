@@ -5,10 +5,10 @@ from src.maintenance.schema import MaintenanceResponse, MaintenanceCreate
 class MaintenanceMapper:
 
     @staticmethod
-    def map_model_to_schema(maintenance_model: MaintenanceModel) -> MaintenanceResponse:
+    def map_to_schema(maintenance_model: MaintenanceModel) -> MaintenanceResponse:
         return MaintenanceResponse.model_validate(maintenance_model)
 
     @staticmethod
-    def map_shema_to_model(maintenance_data: MaintenanceCreate) -> MaintenanceModel:
+    def map_to_model(maintenance_data: MaintenanceCreate) -> MaintenanceModel:
         maintenance_data = maintenance_data.model_dump()
         return MaintenanceModel(**maintenance_data)
