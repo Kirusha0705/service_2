@@ -1,0 +1,10 @@
+.env
+.gitignore
+README
+script.py.mako
+/tests
+/git.
+/venv.
+.idea/
+.pytest_cach/
+**/pycache__/
