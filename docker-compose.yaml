@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_DB: maintenance_db
+      POSTGRES_PASSWORD: test
+#    ports:
+#      - "5433:5432"
+#    volumes:
+#      - postgres_data:/var/lib/postgresql/data
+
+  maintenance:
+    image: maintenance-service:latest
+    depends_on:
+      - postgres
+    environment:
+      postgres_url: postgresql+asyncpg://test:test@postgres:5432/maintenance_db
+    ports:
+      - "8001:8001"
+    command: sh -c "alembic upgrade head && uvicorn src.app:get_app --factory --host 0.0.0.0 --port 8001"
