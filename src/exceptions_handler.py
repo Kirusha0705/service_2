@@ -4,7 +4,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from src.exceptions import AppException
-from src.infrastructure.logger import log
+from src.logger import log
 from src.schemas import ErrorResponse
 
 

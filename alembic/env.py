@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
 from src.config import settings
-from src.infrastructure.base_model import Base
+from src.base_model import Base
 from src.maintenance.model import MaintenanceModel
 
 # this is the Alembic Config object, which provides

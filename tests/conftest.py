@@ -9,8 +9,8 @@ from testcontainers.community.postgres import PostgresContainer
 
 from src.app import get_app
 from src.dependencies import get_maintenance_service_read, get_maintenance_service_write
-from src.infrastructure.base_model import Base
-from src.infrastructure.unit_of_work import UnitOfWork
+from src.base_model import Base
+from src.unit_of_work import UnitOfWork
 from src.maintenance.mapper import MaintenanceMapper
 from src.maintenance.repo import MaintenanceRepo
 from src.maintenance.schema import MaintenanceCreate, MaintenanceResponse

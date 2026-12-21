@@ -8,3 +8,7 @@ class ObjectNotFoundException(AppException):
 
     def __init__(self,detail: str | None) -> None:
         self.detail = detail
+
+class MaintenanceConflictException(AppException):
+    status_code: int = status.HTTP_409_CONFLICT
+    detail: str = "Maintenance already exists with different data"

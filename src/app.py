@@ -4,7 +4,7 @@ from starlette.responses import JSONResponse
 
 from src.exceptions import AppException
 from src.exceptions_handler import unexpected_exception_handler, app_exception_handler, handle_db_error
-from src.infrastructure.logger import RequestIDMiddleware
+from src.logger import RequestIDMiddleware
 from src.maintenance.router import router as maintenance_router
 
 

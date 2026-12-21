@@ -1,8 +1,8 @@
-"""refactor model
+"""add field for saga
 
-Revision ID: 6955ce25ca2e
+Revision ID: 61e55fab4013
 Revises: 
-Create Date: 2026-11-29 20:39:21.981474
+Create Date: 2026-12-10 23:41:29.950318
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '6955ce25ca2e'
+revision: str = '61e55fab4013'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -25,8 +25,10 @@ def upgrade() -> None:
     sa.Column('id', sa.Uuid(), nullable=False),
     sa.Column('last_date_maintenance', sa.Date(), nullable=False),
     sa.Column('next_date_maintenance', sa.Date(), nullable=False),
+    sa.Column('idempotency_key', sa.Uuid(), nullable=False),
     sa.CheckConstraint('next_date_maintenance > last_date_maintenance'),
-    sa.PrimaryKeyConstraint('id')
+    sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('idempotency_key')
     )
     # ### end Alembic commands ###
 
